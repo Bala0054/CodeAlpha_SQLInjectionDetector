@@ -1,0 +1,1 @@
+{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Action":["kms:Encrypt","kms:Decrypt","kms:GenerateDataKey"],"Resource":"arn:aws:kms:ap-south-1:656111643306:key/934d295e-ac7b-4c4b-89c3-c5b68121e81b"}]}

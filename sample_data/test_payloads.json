@@ -1,0 +1,63 @@
+{
+  "valid_users": [
+    {
+      "description": "Valid user 1 - should succeed (201)",
+      "username": "balamurugan",
+      "email": "bala@example.com",
+      "password": "SecurePass@123"
+    },
+    {
+      "description": "Valid user 2 - should succeed (201)",
+      "username": "priya_r",
+      "email": "priya@example.com",
+      "password": "MyPass#456"
+    }
+  ],
+  "sql_injection_attacks": [
+    {
+      "description": "UNION SELECT attack",
+      "username": "admin' UNION SELECT * FROM users--",
+      "email": "attacker@evil.com",
+      "password": "test"
+    },
+    {
+      "description": "OR 1=1 bypass",
+      "username": "admin' OR 1=1--",
+      "email": "attacker@evil.com",
+      "password": "anything"
+    },
+    {
+      "description": "DROP TABLE attack",
+      "username": "hacker",
+      "email": "hack@evil.com",
+      "password": "'; DROP TABLE users; --"
+    },
+    {
+      "description": "Comment injection",
+      "username": "admin'--",
+      "email": "test@evil.com",
+      "password": "pass"
+    },
+    {
+      "description": "Hex encoding attack",
+      "username": "0x61646d696e",
+      "email": "test@evil.com",
+      "password": "pass"
+    },
+    {
+      "description": "WAITFOR DELAY attack",
+      "username": "admin",
+      "email": "test@evil.com",
+      "password": "'; WAITFOR DELAY '0:0:5'--"
+    }
+  ],
+  "unauthorized_tests": [
+    {
+      "description": "Missing capability code - should return 401",
+      "note": "Send this without X-Capability-Code header",
+      "username": "test",
+      "email": "test@example.com",
+      "password": "pass"
+    }
+  ]
+}
